@@ -159,27 +159,43 @@ d4e5f6g สร้างโปรเจกต์เริ่มต้น
 
 | อาการ | สาเหตุ | วิธีแก้ (บรรทัดที่แก้) |
 |-------|--------|------------------------|
-| Parse error             | ... | ... |
-| ภาษาไทยเพี้ยน           | ... | ... |
-| เวลาไม่ตรงกับเวลาไทย    | ... | ... |
+| Parse error             | syntax error, unexpected token หรือลืมเครื่องหมาย ; หรือ } | แก้ไข syntax ให้ถูกต้อง, ใส่เครื่องหมาย ; หรือปิดปีกกา } ให้ครบถ้วน |
+
+| ภาษาไทยเพี้ยน           | ไม่ได้กำหนด encoding UTF-8 หรือไม่ได้ตั้งค่า charset หลังเชื่อมต่อฐานข้อมูล | ใส่ <meta charset="UTF-8"> ใน <head> และคำสั่ง mysqli_set_charset($conn, "utf8"); หรือ PDO::exec("set names utf8"); |
+| เวลาไม่ตรงกับเวลาไทย    | เซิร์ฟเวอร์ใช้ timezone เริ่มต้นของต่างประเทศ (เช่น UTC) |เพิ่มคำสั่ง date_default_timezone_set('Asia/Bangkok'); ที่บรรทัดแรก ๆ ของไฟล์ก่อนฟังก์ชันเวลา |
 
 ### 5.2 สินค้าแนะนำที่เพิ่ม
 
 - ตัวแปรที่เพิ่ม: `$featured` และ `$price`
-- ข้อความที่แสดง: ...
+- ข้อความที่แสดง: สินค้าแนะนำ (Featured Product): [ชื่อสินค้า] - ราคา [ราคา] บาท
 
-ส่วนของโค้ดที่เพิ่ม:
+ส่วนของโค้ดที่เพิ่ม: 
+$featured = "เสื้อยืดสตรีทแวร์ลายกราฟิก"; // ตัวอย่างข้อมูลสินค้าแนะนำ (ดึงจาก DB หรือกำหนดค่า)
+$price = 350; // ตัวอย่างราคาสินค้า
+
+echo "<div class='featured-product'>";
+echo "  <h3>★ สินค้าแนะนำ (Featured Product) ★</h3>";
+echo "  <p>ชื่อสินค้า: " . htmlspecialchars($featured) . "</p>";
+echo "  <p>ราคา: " . number_format($price, 2) . " บาท</p>";
+echo "</div>";
 
 ```php
-// วางเฉพาะส่วนที่เพิ่มหรือแก้ ไม่ต้องวางทั้งไฟล์
+date_default_timezone_set('Asia/Bangkok');
+mysqli_set_charset($conn, "utf8mb4");
+$shop_name = "ร้านค้าออนไลน์";
+if ($is_open) ;
+    echo "ยินดีต้อนรับสู่ " . $shop_name;
+    $featured = "เสื้อยืดสตรีทแวร์ลายกราฟิก";
+$price = 350;
+echo "<p>สินค้าแนะนำ: " . htmlspecialchars($featured) . " ราคา " . number_format($price, 2) . " บาท</p>";
 ```
 
 ### 5.3 ผลลัพธ์
 
 ![หน้า shop.php ที่แสดงผลถูกต้อง](images/p5-shop.png)
 
-- [ ] View page source แล้วไม่พบโค้ด PHP
-- [ ] commit และ push shop.php ขึ้น Repository แล้ว
+- [ x ] View page source แล้วไม่พบโค้ด PHP
+- [ x ] commit และ push shop.php ขึ้น Repository แล้ว
 
 ---
 
